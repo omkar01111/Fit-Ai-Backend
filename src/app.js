@@ -5,6 +5,7 @@ import morgan from "morgan";
 import compression from "compression";
 import cookieParser from "cookie-parser";
 
+import authRoutes from "./routes/authRoutes.js";
 const app = express();
 
 // Middlewares
@@ -16,6 +17,8 @@ app.use(cookieParser());
 app.use(compression());
 app.use(morgan("dev"));
 
+// Routes
+app.use("/api/auth", authRoutes);
 // Default route
 app.get("/", (req, res) => {
   res.status(200).json({ message: "Fit AI Backend is running 🚀" });
